@@ -372,8 +372,60 @@
       ['sakura','torii','koi','fan','wave','lantern'].forEach(value=>action(value,()=>{state.motifType=value;toast('Place '+value+' on canvas')}));
       action('Folds '+state.kaleidoFolds+'×',()=>{const opts=[6,8,10,12,16];state.kaleidoFolds=opts[(opts.indexOf(state.kaleidoFolds)+1)%opts.length];dock.lastChild.textContent='Folds '+state.kaleidoFolds+'×'});
     }
-    updateHud();requestAnimationFrame(resize);
+    closeStudio();updateHud();requestAnimationFrame(resize);
   }
+  const dial=$('#radial-dial'),wheel=$('#radial-wheel');
+  const dialModes=['sphere','magnetics','highway','kaleido','particles'];
+  let dialOpen=false,dialSelected=-1,dialStart=null,ignoreDialClickUntil=0;
+  function closeStudio(){
+    $('#sound-controls').classList.remove('studio-open');
+    $('#studio-toggle').setAttribute('aria-expanded','false');
+  }
+  $('#studio-toggle').onclick=()=>{
+    const open=$('#sound-controls').classList.toggle('studio-open');
+    $('#studio-toggle').setAttribute('aria-expanded',String(open));
+    if(open)$('#studio-close').focus();
+  };
+  $('#studio-close').onclick=()=>{$('#studio-toggle').focus();closeStudio()};
+  [...wheel.querySelectorAll('button')].forEach((b,i)=>{
+    const a=-Math.PI/2+i*TAU/5;
+    b.style.transform=`translate(-50%,-50%) translate(${Math.cos(a)*87}px,${Math.sin(a)*87}px)`;
+    b.onclick=()=>{setMode(b.dataset.dialMode);closeDial()};
+  });
+  function highlightDial(index){
+    dialSelected=index;
+    wheel.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('selected',i===index));
+  }
+  function openDial(){
+    const r=dial.getBoundingClientRect(),margin=130;
+    const cx=clamp(r.left+r.width/2,margin,innerWidth-margin);
+    const cy=clamp(r.top+r.height/2,margin,innerHeight-margin);
+    wheel.style.left=cx+'px';wheel.style.top=cy+'px';
+    wheel.classList.remove('hidden');dialOpen=true;dial.setAttribute('aria-expanded','true');
+    highlightDial(dialModes.indexOf(state.mode));
+  }
+  function closeDial(){wheel.classList.add('hidden');dialOpen=false;dial.setAttribute('aria-expanded','false');highlightDial(-1)}
+  dial.onpointerdown=e=>{
+    e.preventDefault();dial.setPointerCapture(e.pointerId);
+    dialStart={x:e.clientX,y:e.clientY};openDial();
+  };
+  dial.onpointermove=e=>{
+    if(!dialOpen||!dialStart)return;
+    const rect=wheel.getBoundingClientRect(),dx=e.clientX-(rect.left+rect.width/2),dy=e.clientY-(rect.top+rect.height/2);
+    const dist=Math.hypot(dx,dy);if(dist<28){highlightDial(-1);return}
+    const sector=Math.floor(((Math.atan2(dy,dx)+Math.PI/2+TAU+Math.PI/5)%TAU)/(TAU/5));
+    if(sector!==dialSelected){highlightDial(sector);haptic(5)}
+  };
+  dial.onpointerup=e=>{
+    if(!dialOpen)return;
+    const moved=dialStart&&Math.hypot(e.clientX-dialStart.x,e.clientY-dialStart.y)>12;
+    dialStart=null;ignoreDialClickUntil=performance.now()+350;
+    if(moved&&dialSelected>=0){const next=dialModes[dialSelected];closeDial();setMode(next)}
+    // A stationary tap leaves the menu open for accessible direct selection.
+  };
+  dial.onpointercancel=()=>{dialStart=null;closeDial()};
+  dial.onclick=()=>{if(performance.now()<ignoreDialClickUntil)return;dialOpen?closeDial():openDial()};
+  addEventListener('keydown',e=>{if(e.key==='Escape'){closeDial();closeStudio()}});
   state.sphereForm=0;state.motifType='sakura';
   function updateHud(){
     const mode=state.mode,progress=mode==='sphere'?'Aligned '+state.wheels.filter(w=>Math.abs(Math.atan2(Math.sin(w),Math.cos(w)))<.13).length+' / 4':

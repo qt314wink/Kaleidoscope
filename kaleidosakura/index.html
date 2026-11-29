@@ -52,9 +52,16 @@
       <div class="stage-wrap sound-stage">
         <canvas id="gl-canvas" aria-hidden="true"></canvas><canvas id="sound-canvas" aria-label="Interactive sound visualization"></canvas>
         <div class="sound-hud"><div class="eyebrow">02 / SOUND & PLAY</div><h1 id="mode-name">Glass Sphere Puzzle</h1><p id="goal">Drag each wheel until its gold gem meets the top marker.</p><div class="metrics"><span id="progress">Aligned 0 / 4</span><span id="score">Score 0</span><span id="combo">Combo 0</span></div></div>
+        <button id="studio-toggle" class="studio-toggle" type="button" aria-controls="sound-controls" aria-expanded="false">☷ Studio</button>
+        <div id="radial-wheel" class="radial-wheel hidden" role="menu" aria-label="Choose a sound scene">
+          <button data-dial-mode="sphere" role="menuitem">Sphere</button><button data-dial-mode="magnetics" role="menuitem">Lanterns</button><button data-dial-mode="highway" role="menuitem">Highway</button><button data-dial-mode="kaleido" role="menuitem">Kaleido</button><button data-dial-mode="particles" role="menuitem">Particles</button>
+          <span>RELEASE</span>
+        </div>
+        <button id="radial-dial" class="radial-dial" type="button" aria-label="Press and drag to choose a scene; tap for menu" aria-haspopup="menu" aria-expanded="false">✿<small>DIAL</small></button>
         <div class="sound-dock" id="mode-dock"></div>
       </div>
-      <aside class="controls sound-controls" aria-label="Sound controls">
+      <aside id="sound-controls" class="controls sound-controls" aria-label="Sound controls">
+        <button id="studio-close" class="studio-close" type="button" aria-label="Close Studio controls">×</button>
         <div class="eyebrow">LIVE INSTRUMENT / 02</div><h2>Shape the<br><em>resonance.</em></h2>
         <p class="intro">Sound starts only when you press play or touch an instrument. Visual motion continues silently.</p>
         <fieldset><legend>Play mode</legend><div class="mode-list" data-control="mode"><button data-value="sphere" class="active"><b>Glass Sphere Puzzle</b><small>Align four rings</small></button><button data-value="magnetics"><b>Koi Lantern Instrument</b><small>Move and cluster color notes</small></button><button data-value="highway"><b>Torii Highway</b><small>Tap or glide across five lanes</small></button><button data-value="kaleido"><b>Kaleido Mandala</b><small>Place mirrored motifs</small></button><button data-value="particles"><b>Sakura Particles</b><small>28,000 points on desktop; adaptive on mobile</small></button></div></fieldset>

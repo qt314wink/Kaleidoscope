@@ -6,7 +6,7 @@ Standalone, dependency-free browser instrument by Jennipher Troup. Open `index.h
 
 - Circular pattern canvas with five flower forms, five mirrored brushes, harmonic/snap/free drawing rules, symmetry, palette, two grounds, undo/redo and PNG export.
 - Web Audio synth with five adjustable buses, five scale selections, five presets, local audio upload, a three-layer, 12-second MediaRecorder loop limit, and a four-target audio-to-visual patch.
-- Glass-ring alignment puzzle, 28,000 GPU point seeds on desktop (8,000–14,000 adaptive on coarse-pointer devices), lantern chord toy, five-lane rhythm play, and mirrored motif placement.
+- Glass-ring alignment puzzle, 28,000 GPU point seeds on desktop (8,000–14,000 adaptive on coarse-pointer devices), lantern chord toy, five-lane rhythm play, and mirrored motif placement. A thumb dial switches scenes and a mobile drawer exposes the studio controls.
 - Keyboard undo/redo, pointer/touch capture, optional vibration, reduced-motion control, and shareable parameter-only links.
 
 ## Evidence boundaries
