@@ -1,5 +1,9 @@
 # Lumina Scope: A Real-Time 3D Kaleidoscope
 
+## Related instrument
+
+[Kaleidosakura · Pattern Lab & Soundscapes](kaleidosakura/) is a separate, local-first flower drawing and sound playground in this repository. Its Canvas/WebGL/Web Audio implementation and evidence boundaries are documented in its own [README](kaleidosakura/README.md). The Melodyfire portfolio serves the static studio at `/kaleidosakura/index.html` after the portfolio change is published.
+
 An immersive digital kaleidoscope that actually simulates a physical object chamber. Not just colorful noise—this is a fully-realized 3D physics simulation rendered through mathematically accurate kaleidoscope optics, complete with dynamic camera movement, glass front effects, and a generative audio engine that responds to everything happening in the scene.
 
 <video src="preview.mp4" poster="preview.png" controls autoplay loop muted style="width: 100%; max-width: 800px; border-radius: 8px;"></video>

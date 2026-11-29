@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080816">
+  <meta name="description" content="Kaleidosakura is a playable pattern and sound studio by Jennipher Troup: draw mirrored flowers, sculpt a generative soundscape, and explore five interactive visual instruments.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kaleidosakura — Pattern Lab & Soundscapes">
+  <meta property="og:description" content="A playable generative art and sound studio by Jennipher Troup.">
+  <meta property="og:url" content="https://melodyfire.space/kaleidosakura/index.html">
+  <meta property="og:image" content="https://melodyfire.space/kaleidosakura/cover.jpg">
+  <meta property="og:image:alt" content="A gold and neon sakura mandala on a midnight field, designed for Kaleidosakura">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://melodyfire.space/kaleidosakura/index.html">
+  <title>Kaleidosakura · Pattern Lab & Soundscapes — Jennipher Troup</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#studio" aria-label="Kaleidosakura studio"><span class="brand-mark" aria-hidden="true">✿</span><span><strong>KALEIDOSAKURA</strong><small>万華桜 · ART & SOUND STUDIO</small></span></a>
+    <nav class="mode-tabs" aria-label="Studio view"><button data-view="pattern" class="active">✿ Pattern Lab</button><button data-view="sound">♫ Soundscapes</button></nav>
+    <div class="header-actions"><a class="portfolio-link" href="https://melodyfire.space/#/work">Portfolio ↗</a><button id="play" class="play" aria-label="Play soundscape">▶ <span>Play sound</span></button></div>
+  </header>
+  <main id="studio">
+    <section id="pattern-view" class="workspace" aria-label="Pattern Lab">
+      <div class="stage-wrap">
+        <div class="stage-caption"><span>01 / PATTERN LAB</span><span id="pattern-status">SAKURA · 12 PETALS · HARMONIC</span></div>
+        <canvas id="pattern-canvas" aria-label="Draw a stroke inside the flower to mirror it around the circle"></canvas>
+        <div class="stage-actions"><button id="spin" class="active">Spin</button><button id="mirror" class="active">Mirror</button><button id="grid">Grid</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear">Clear</button><button id="export" class="accent">Export PNG</button></div>
+      </div>
+      <aside class="controls" aria-label="Pattern controls">
+        <div class="eyebrow">GEOMETRY / 01</div><h1>Make a flower<br><em>move with you.</em></h1>
+        <p class="intro">Choose a petal, draw inside the circle, and let the stroke repeat. Every setting remains editable; your marks stay in place.</p>
+        <fieldset><legend>Flower form</legend><div class="chips" data-control="shape"><button data-value="sakura" class="active">Sakura</button><button data-value="lotus">Lotus</button><button data-value="kiku">Kiku</button><button data-value="peony">Peony</button><button data-value="origami">Origami</button></div></fieldset>
+        <label>Petal count <output for="petals" id="petals-value">12</output><input id="petals" type="range" min="5" max="24" value="12"></label>
+        <label>Layers <output for="layers" id="layers-value">3</output><input id="layers" type="range" min="1" max="5" value="3"></label>
+        <label>Flower scale <output for="scale" id="scale-value">78%</output><input id="scale" type="range" min="35" max="100" value="78"></label>
+        <fieldset><legend>Calligraphic brush</legend><div class="chips" data-control="brush"><button data-value="filigree" class="active">Filigree</button><button data-value="silk">Sakura silk</button><button data-value="gold">Gold thread</button><button data-value="stars">Starlight</button><button data-value="neon">Neon</button></div></fieldset>
+        <fieldset><legend>Guiding rules</legend><div class="chips" data-control="rule"><button data-value="harmonic" class="active">Harmonic</button><button data-value="snap">Snap</button><button data-value="free">Free</button></div><p class="hint" id="rule-description">Smooths the line and tapers its end.</p></fieldset>
+        <label>Symmetry folds <output for="folds" id="folds-value">12</output><input id="folds" type="range" min="4" max="24" value="12"></label>
+        <label class="toggle-row"><span>Sync folds to petals</span><input id="sync-folds" type="checkbox" checked></label>
+        <label>Stroke width <output for="width" id="width-value">1.1 px</output><input id="width" type="range" min="0.5" max="3" step="0.1" value="1.1"></label>
+        <fieldset><legend>Palette</legend><div class="chips" data-control="palette"><button data-value="sakura" class="active">Sakura Neon</button><button data-value="kyoto">Kyoto Gold</button><button data-value="lotus">Cyber Lotus</button><button data-value="prism">Prismatic</button></div></fieldset>
+        <label>Glow <output for="glow" id="glow-value">65%</output><input id="glow" type="range" min="0" max="100" value="65"></label>
+        <label>Rotation <output for="rotation" id="rotation-value">0.25</output><input id="rotation" type="range" min="-1.2" max="1.2" step="0.05" value="0.25"></label>
+        <fieldset><legend>Woven ground</legend><div class="chips" data-control="ground"><button data-value="asanoha" class="active">Asanoha</button><button data-value="seigaiha">Seigaiha</button><button data-value="none">None</button></div></fieldset>
+      </aside>
+    </section>
+    <section id="sound-view" class="workspace hidden" aria-label="Soundscapes">
+      <div class="stage-wrap sound-stage">
+        <canvas id="gl-canvas" aria-hidden="true"></canvas><canvas id="sound-canvas" aria-label="Interactive sound visualization"></canvas>
+        <div class="sound-hud"><div class="eyebrow">02 / SOUND & PLAY</div><h1 id="mode-name">Glass Sphere Puzzle</h1><p id="goal">Drag each wheel until its gold gem meets the top marker.</p><div class="metrics"><span id="progress">Aligned 0 / 4</span><span id="score">Score 0</span><span id="combo">Combo 0</span></div></div>
+        <div class="sound-dock" id="mode-dock"></div>
+      </div>
+      <aside class="controls sound-controls" aria-label="Sound controls">
+        <div class="eyebrow">LIVE INSTRUMENT / 02</div><h2>Shape the<br><em>resonance.</em></h2>
+        <p class="intro">Sound starts only when you press play or touch an instrument. Visual motion continues silently.</p>
+        <fieldset><legend>Play mode</legend><div class="mode-list" data-control="mode"><button data-value="sphere" class="active"><b>Glass Sphere Puzzle</b><small>Align four rings</small></button><button data-value="magnetics"><b>Koi Lantern Instrument</b><small>Move and cluster color notes</small></button><button data-value="highway"><b>Torii Highway</b><small>Tap or glide across five lanes</small></button><button data-value="kaleido"><b>Kaleido Mandala</b><small>Place mirrored motifs</small></button><button data-value="particles"><b>Sakura Particles</b><small>28,000 points on desktop; adaptive on mobile</small></button></div></fieldset>
+        <fieldset><legend>Soundscape presets</legend><div class="chips" data-control="preset"><button data-value="sakura" class="active">Sakura Resonance</button><button data-value="rain">Kyoto Rain</button><button data-value="neon">Neon Shrine</button><button data-value="moon">Moonlit Zen</button><button data-value="drift">Asanoha Drift</button></div></fieldset>
+        <fieldset><legend>Five-note scale</legend><div class="chips" data-control="musicScale"><button data-value="hirajoshi" class="active">Hirajoshi</button><button data-value="insen">In-Sen</button><button data-value="yo">Yo</button><button data-value="iwato">Iwato</button><button data-value="kumoi">Kumoi</button></div></fieldset>
+        <label>Tempo <output for="bpm" id="bpm-value">76 BPM</output><input id="bpm" type="range" min="55" max="128" value="76"></label>
+        <label>Master volume <output for="volume" id="volume-value">80%</output><input id="volume" type="range" min="0" max="100" value="80"></label>
+        <details><summary>Five-stem mixer</summary><div id="stem-mixer"></div></details>
+        <details><summary>Audio → visual patch</summary><div id="patch-controls"></div><label>Visual sensitivity <output for="sensitivity" id="sensitivity-value">75%</output><input id="sensitivity" type="range" min="20" max="100" value="75"></label></details>
+        <details><summary>Upload & loop</summary><label class="file-label">Load audio locally <input id="audio-file" type="file" accept="audio/*"></label><p class="hint" id="upload-status">Audio stays in this browser · 25 MB limit</p><button id="upload-play" disabled>Play uploaded track</button><div class="button-row"><button id="record">● Record loop</button><button id="loops-play">Play loops</button><button id="loops-clear">Clear loops</button></div><p class="hint" id="loop-status">0 / 3 loops · 12 second limit. Captures the synth and uploaded audio, excluding loop playback.</p></details>
+        <details><summary>Session & accessibility</summary><div class="button-row"><button id="share">Copy settings link</button><button id="motion">Reduce motion</button></div><label class="toggle-row"><span>Haptics when supported</span><input id="haptics" type="checkbox" checked></label><p class="hint">Settings links contain parameters only. Uploaded audio and recorded loops remain local to this session.</p></details>
+      </aside>
+    </section>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <footer><span>KALEIDOSAKURA · Jennipher Troup</span><span>Pattern · Sound · Play</span></footer>
+</body>
+</html>
